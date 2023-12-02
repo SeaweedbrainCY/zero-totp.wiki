@@ -17,4 +17,24 @@ We define 4 levels of authorization:
 |  /signup |✅| ✅  |✅  | ✅  |  ✅ |
 |  /login | ✅| ✅  |✅  | ✅  |  ✅ |
 |  /login/specs |  ✅| ✅  |✅  | ✅  |  ✅ |
+| /role| ❌ | ✅  | ✅  | ✅  |  ✅ |
+| /update/email | ❌ |  ✅ | ✅  | ✅  |  ✅ |
+| /email/verify| ❌ |  ✅ | ✅  | ✅  |  ✅ |
+| /email/send_verification | ❌ |  ✅ | ✅  | ✅  |  ✅ |
+| /zke_encrypted_key | ❌ | ❌ | ✅  | ✅  |  ✅ |
 | /encrypted_secret/{uuid} | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /all_secrets | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /update/vault | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /vault/export | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /google-drive/oauth/authorization-flow | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /google-drive/oauth/callback | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /google-drive/option  | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /google-drive/backup| ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /google-drive/last-backup/verify | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /account  | ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /preferences| ❌ | ❌ | ✅  | ✅  |  ✅ |
+| /admin/login | ❌ | ❌ | ❌ |  ✅  |  ✅ |
+| /admin/users  | ❌ | ❌ | ❌ | ❌  |  ✅ |
+| /admin/account/{account_id_to_delete} | ❌ | ❌ | ❌ | ❌  |⚠️*|
+
+*⚠️\* Only if this action is explicitly authorized on API startup via command line*
