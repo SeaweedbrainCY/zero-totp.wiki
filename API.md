@@ -8,7 +8,7 @@ The API's endpoints are defined according to the OpenAPI specs. [See the swagger
 We define 4 levels of authorization: 
 - `Anyone` : Everyone can query this endpoint, even without any cookie.
 - `Unverified user`: A user successfully authenticated with an **user token** but with an email not verified
-- `Valid user`: A user successfully authenticated with a verified email and which is not blocked.
+- `Valid user`: A user successfully authenticated with a verified email.
 - `Admin role` : A user with an admin role and a user API token.
 - `Admin token`: An user with an admin role, a user API token and **an admin token**.
 
@@ -37,4 +37,5 @@ We define 4 levels of authorization:
 | /admin/users  | ❌ | ❌ | ❌ | ❌  |  ✅ |
 | /admin/account/{account_id_to_delete} | ❌ | ❌ | ❌ | ❌  |⚠️*|
 
-*⚠️\* Only if this action is explicitly authorized on API startup via command line*
+- *⚠️\* Only if this action is explicitly authorized on API startup via command line*
+- By default, blocked user are denied to login and by all endpoint not open to anyone
