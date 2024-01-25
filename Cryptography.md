@@ -38,8 +38,9 @@ In the different cryptographic flows, we use different keys. This section define
 1. The `pass_hash1`'s salt is retrieved from the API before anything using the user's email as identifier. 
 2. The user's passphrase is hashed using the retrieved hash, producing `pass_hash1`.
 3. `pass_hash1` is sent to the API for authentification. It will be hashed using BCrypt and compare to the hash generated during signup.
-4.1. If the auth is not successful, this is the end of the flow.
-4.2. If the auth is successful, the API store a JWT cookie used to authenticate the future user's API calls. The API also returns the user's `derived_key`'s salt.
+4. 
+   - If the auth is not successful, this is the end of the flow.
+   - If the auth is successful, the API store a JWT cookie used to authenticate the future user's API calls. The API also returns the user's `derived_key`'s salt.
 5. The browser uses the `derived_key`'s salt derive the user's passphrase. This is `derived_key`.
 6. An API call is made by the browser with the JWT to retrieve the user's `zke_key_enc`.
 7. `derived_key` is used by the browser to decrypt `zke_key_enc`. This is `zke_key`
