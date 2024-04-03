@@ -46,4 +46,11 @@ In the different cryptographic flows, we use different keys. This section define
 7. `derived_key` is used by the browser to decrypt `zke_key_enc`. This is `zke_key`
 8. `derived_key` is forgotten and `zke_key` is stored in the Angular service, so in tab live session.  
 # Vault encryption flow
+> [!NOTE]  
+> To maintain the integrity of the entire vault, secrets are encrypted one by one. Among all information associated with secrets (secret, URI, color, etc ...) the only information kept in clear is its uuid.
+1. All the secret information are encrypted using `zke_key`.
+2. Encrypted secret is sent to the backend for storage.
+3. _If google drive backup option is enabled, the whole vault is backed up to google drive_
 # Vault decryption flow
+1. Secret (or secrets) is (are) retrieved from the API. They are all encrypted. 
+2. `zke_key` is used to decrypt each secret.
